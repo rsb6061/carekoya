@@ -126,7 +126,7 @@ jobs:
           # A New Horizon is in Chestertown (21620); the state list gives 21260, a Baltimore ZIP.
           npx wrangler d1 execute DB --remote --command="
           UPDATE training_programs SET zip='21620',updated_at=CURRENT_TIMESTAMP
-          WHERE id='tp_b62ee0c32691656544992afe' AND zip='21260';"
+          WHERE source='maryland_mbon_natp' AND is_active=1 AND program_name LIKE 'A New Horizon%' AND zip='21260';"
 
       - name: Normalize training program cities from Maryland ZIPs
         run: |
@@ -144,6 +144,7 @@ jobs:
           ),
           updated_at=CURRENT_TIMESTAMP
           WHERE source='maryland_mbon_natp'
+            AND is_active=1
             AND zip IS NOT NULL AND zip!=''
             AND EXISTS (
               SELECT 1 FROM agencies a
@@ -181,6 +182,7 @@ jobs:
               ),
               updated_at=CURRENT_TIMESTAMP
           WHERE source='maryland_mbon_natp'
+            AND is_active=1
             AND EXISTS (
               SELECT 1 FROM agency_organizations ao
               WHERE ao.is_active=1
